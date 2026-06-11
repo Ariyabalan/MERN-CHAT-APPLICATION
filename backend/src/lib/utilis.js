@@ -1,0 +1,10 @@
+import jwt from "jsonwebtoken";
+
+//function to generate token
+export const generateToken = (userId) => {
+    return jwt.sign(
+        { userId },
+        process.env.JWT_SECRET,
+        { expiresIn: "7d" }
+    );
+};
